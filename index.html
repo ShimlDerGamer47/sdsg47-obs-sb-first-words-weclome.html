@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Twitch - Welcome Widget</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="Image Ordner/Website Icon Ordner/SDG Website Icon.png"
+    />
+    <link rel="stylesheet" href="twitch-welcome-widget.css" />
+    <style></style>
+    <script
+      type="text/javascript"
+      src="https://unpkg.com/@streamerbot/client/dist/streamerbot-client.js"
+    ></script>
+    <script defer src="twitch-welcome-widget.js"></script>
+  </head>
+  <body>
+    <div
+      id="twitchWelcomeWidgetMainContainerId"
+      class="twitch-welcome-widget-main-container"
+    >
+      <div
+        id="twitchWelcomeWidgetSubContainerId"
+        class="twitch-welcome-widget-sub-container"
+      >
+        <div
+          id="twitchUserImageContainerId"
+          class="twitch-user-image-container"
+        >
+          <div
+            id="backgroundImageContainerId"
+            class="background-image-container"
+          >
+            <img
+              width="300"
+              height="300"
+              id="twitchUserImageId"
+              src="https://static-cdn.jtvnw.net/jtv_user_pictures/placeholder-profile_image-300x300.png"
+              alt="placeholder"
+              class="twitch-user-image"
+              loading="eager"
+            />
+          </div>
+        </div>
+        <div
+          id="twitchUserWelcomeContainerId"
+          class="twitch-user-welcome-container"
+        >
+          <h1 id="twitchUserWelcomeId" class="twitch-user-welcome"></h1>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
