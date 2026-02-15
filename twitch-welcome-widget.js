@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         break;
 
-      case "targetUserName_FirstWords_GlobalVar":
+      case "targetUser_FirstWords_GlobalVar":
         if (twitchUserName !== value) {
           twitchUserName = sanitize(value);
           isAnimation = true;
