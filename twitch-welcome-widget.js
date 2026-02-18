@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   let twitchUserProfileImageId = null ?? "";
+  let twitchUserProfileImageExt = null ?? "";
   let twitchUserName = null ?? "";
   let isAnimation = false;
   let resizeObserver = null;
@@ -55,7 +56,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         break;
 
-      case "targetUser_FirstWords_GlobalVar":
+      case "targetUserProfileImageExt_FirstWords_GlobalVar":
+        if (twitchUserProfileImageExt !== value) {
+          twitchUserProfileImageExt = value || "png";
+          isAnimation = true;
+          console.log(`✅ ImageExt updated: ${value}`);
+        }
+        break;
+
+      case "targetUserName_FirstWords_GlobalVar":
         if (twitchUserName !== value) {
           twitchUserName = sanitize(value);
           isAnimation = true;
@@ -402,7 +411,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const aspectRatio = 300;
 
-    const twitchProfileImageUrl = `https://static-cdn.jtvnw.net/jtv_user_pictures/${twitchUserProfileImageId}-profile_image-${aspectRatio}x${aspectRatio}.png`;
+    // NEU: Extension dynamisch verwenden, Fallback auf "png"
+    const ext = twitchUserProfileImageExt || "png";
+    const twitchProfileImageUrl = `https://static-cdn.jtvnw.net/jtv_user_pictures/${twitchUserProfileImageId}-profile_image-${aspectRatio}x${aspectRatio}.${ext}`;
+
+    console.log(`🖼️ Profilbild URL: ${twitchProfileImageUrl}`);
 
     const elementBoolArray = [
       twitchWcWidgetMainDiv,
@@ -565,6 +578,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       console.log("🧹 Cleanup...");
       twitchUserProfileImageId = null;
+      twitchUserProfileImageExt = null;
       twitchUserName = null;
 
       twitchUserImage.setAttribute("src", "");
